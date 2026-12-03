@@ -21,42 +21,49 @@ was written by AI.
 
 ## Step 1: Gather facts
 
-Use the GitHub CLI (`gh`) or your GitHub tools. Replace `$PR` (the PR number) and `$LOGIN` (the PR author's login, from the first call).
+Use the GitHub CLI (`gh`) or your GitHub tools. Prefer GraphQL: it gets everything in two requests and
+avoids GitHub's rate limits. Replace `$PR` with the PR number.
+
+**The pull request** (one request):
+
+```bash
+gh api graphql -F pr=$PR -f query='query($pr:Int!) {
+  repository(owner: "OpenRefine", name: "OpenRefine") {
+    pullRequest(number: $pr) {
+      title body state merged isDraft createdAt headRefName authorAssociation
+      author { login }
+      files(first: 100) { totalCount nodes { path additions deletions changeType } }
+      commits(first: 100) { totalCount nodes { commit { message } } }
+      closingIssuesReferences(first: 5) { nodes { number title state
+        assignees(first: 5) { nodes { login } } labels(first: 20) { nodes { name } } } }
+      reviews(first: 50) { nodes { author { login } state submittedAt } }
+      reviewThreads(first: 100) { nodes { isResolved isOutdated path
+        comments(first: 20) { nodes { author { login } body createdAt } } } }
+      comments(first: 100) { nodes { author { login } body createdAt } }
+      lastCommit: commits(last: 1) { nodes { commit { statusCheckRollup { state
+        contexts(first: 100) { nodes {
+          ... on CheckRun { name status conclusion }
+          ... on StatusContext { context state } } } } } } }
+    }
+  }
+}'
+```
+
+What each part is for:
+- `authorAssociation`, `author`: who the contributor is (see the table below).
+- `files`: what changed (tests, UI, docs). If `totalCount` is over 100, say so in the note.
+- `commits`, `body`, `closingIssuesReferences`: the linked issue and its status.
+- `reviews`, `reviewThreads`: whether Copilot (`copilot-pull-request-reviewer`) has reviewed, and whether
+  each thread is resolved or answered by the author.
+- `comments`: the conversation, e.g. the author saying the PR is ready.
+- `lastCommit…statusCheckRollup`: CI. `null` usually means the workflows have not run yet (for new
+  contributors they wait for a maintainer's approval).
+
+**Contributor profile** (one request; set `LOGIN` to `author.login` from the call above). Counts are
+within this repository.
 
 ```bash
 R=OpenRefine/OpenRefine
-
-# The PR: author, association, state, branch, description
-gh api repos/$R/pulls/$PR --jq '{login: .user.login, association: .author_association, state, merged,
-  draft, branch: .head.ref, title, body, created_at}'
-
-# Changed files
-gh api repos/$R/pulls/$PR/files --paginate --jq '.[] | "\(.status) \(.filename) +\(.additions) -\(.deletions)"'
-
-# Commit messages (may contain "fixes #N")
-gh api repos/$R/pulls/$PR/commits --paginate --jq '.[].commit.message'
-
-# Linked issues (from "Fixes #N" / "Closes #N" or a manual link)
-gh api graphql -F n=$PR -f query='query($n:Int!){repository(owner:"OpenRefine",name:"OpenRefine"){
-  pullRequest(number:$n){closingIssuesReferences(first:5){nodes{number title state
-  assignees(first:5){nodes{login}} labels(first:20){nodes{name}}}}}}}'
-
-# CI status
-gh pr checks $PR --repo $R
-
-# Copilot (and other) review threads: resolved? answered by the author?
-gh api graphql -F n=$PR -f query='query($n:Int!){repository(owner:"OpenRefine",name:"OpenRefine"){
-  pullRequest(number:$n){reviewThreads(first:100){nodes{isResolved isOutdated path
-  comments(first:20){nodes{author{login} body createdAt}}}}}}}'
-
-# Conversation on the PR
-gh api repos/$R/issues/$PR/comments --paginate --jq '.[] | "\(.user.login) \(.created_at): \(.body)"'
-```
-
-**Contributor profile** (counts within this repository). This is a single GraphQL request on purpose:
-separate calls to the REST search API quickly hit GitHub's secondary rate limit.
-
-```bash
 gh api graphql \
   -f openPrs="repo:$R author:$LOGIN is:pr is:open" \
   -f mergedPrs="repo:$R author:$LOGIN is:pr is:merged" \
@@ -170,8 +177,9 @@ what is still open.
 2. Find two or three open, unassigned issues to suggest:
 
    ```bash
-   gh api -X GET search/issues -f q='repo:OpenRefine/OpenRefine is:issue is:open no:assignee label:"Good First Issue"' \
-     --jq '.items[] | "#\(.number) \(.title)"'
+   gh api graphql -f q='repo:OpenRefine/OpenRefine is:issue is:open no:assignee label:"Good First Issue"' \
+     -f query='query($q:String!) { search(type: ISSUE, first: 10, query: $q) {
+       nodes { ... on Issue { number title labels(first: 10) { nodes { name } } } } } }'
    ```
 
    If there are none, or the contributor is ready for more, use `help wanted` instead. Prefer issues in
