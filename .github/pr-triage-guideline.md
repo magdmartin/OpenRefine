@@ -96,23 +96,23 @@ The `author_association` value tells you their relationship to the project:
 - the author is `COLLABORATOR`, `MEMBER` or `OWNER`: this guideline is for outside contributors;
 - the PR is closed without being merged.
 
-## Step 2: Identify the moment
+## Step 2: Identify the PR lifecycle stage
 
-If the maintainer named the moment, use it. Otherwise:
+If the maintainer named the stage, use it. Otherwise:
 
-| Moment | How to recognize it |
+| PR lifecycle stage | How to recognize it |
 |---|---|
-| **A. PR opened** | The PR is open and has not yet been through this triage, or the author has not yet answered review feedback. |
-| **B. Ready for human review** | The PR is open, a Copilot review exists, and the author has since pushed commits or said the PR is ready. |
-| **C. First PR merged** | The PR is merged and it is the author's only merged PR in this repository. |
+| **Opened** | The PR is open and has not yet been through this triage, or the author has not yet answered review feedback. |
+| **Ready for review** | The PR is open, a Copilot review exists, and the author has since pushed commits or said the PR is ready. |
+| **Merged** (first PR) | The PR is merged and it is the author's only merged PR in this repository. |
 
-If unsure, pick the most likely moment and say why in the note.
+If unsure, pick the most likely stage and say why in the note.
 
 ## Step 3: Run the checks
 
 Mark each check ✅ (fine), ❌ (missing or wrong) or ❓ (could not tell), with the evidence.
 
-### Moment A: PR opened
+### Opened
 
 1. **Linked issue.** Look at `closingIssuesReferences`, `#N` or issue URLs in the description, and
    commit messages.
@@ -140,7 +140,7 @@ Mark each check ✅ (fine), ❌ (missing or wrong) or ❓ (could not tell), with
    a **short video or GIF** when the change involves interaction (clicks, dialogs, drag, keyboard).
    Before/after is best.
 6. **AI disclosure.** Record in the note whether the description says AI tools were used. Whatever the
-   answer, every Moment A draft includes the AI responsibility reminder (see
+   answer, every Opened draft includes the AI responsibility reminder (see
    [Building blocks](#building-blocks)), worded the same for everyone, so nobody is singled out. Never
    suggest that the code looks AI-generated.
 7. **User documentation.** If user-facing behavior changes, ask whether the
@@ -155,15 +155,15 @@ Mark each check ✅ (fine), ❌ (missing or wrong) or ❓ (could not tell), with
 9. **Branch name** contains the issue number. Note only; don't put it in the draft.
 10. **Workload.** If the author has several other open PRs and none merged, suggest gently, without
     quoting numbers, that finishing one PR before starting another gets things merged faster.
-11. **Next step.** Every Moment A draft ends by telling the contributor what happens next: the Copilot
+11. **Next step.** Every Opened draft ends by telling the contributor what happens next: the Copilot
     review, what to do with its comments, and how to signal the PR is ready (see the "Next step" building
     block).
 
-### Moment B: Ready for human review
+### Ready for review
 
 1. Every Copilot review thread is either resolved or answered by the author (a fix, or an explanation of
    why the comment is wrong). An outdated thread with no reply is ❓: the code moved, but say so.
-2. The checks from Moment A that were ❌ are now fixed.
+2. The checks from the Opened stage that were ❌ are now fixed.
 3. CI is green (or waiting for maintainer approval; note it).
 4. The PR is not a draft.
 
@@ -171,7 +171,7 @@ If everything passes, the draft thanks the contributor and says a maintainer wil
 In the note, suggest the maintainer add the `Status: Pending Review` label. Otherwise, the draft lists
 what is still open.
 
-### Moment C: First PR merged
+### Merged (first PR)
 
 1. Confirm it is their first merged PR in this repository (merged count is 1).
 2. Find two or three open, unassigned issues to suggest:
@@ -192,7 +192,7 @@ Produce exactly two sections:
 ```markdown
 ## Note for the maintainer (do not post)
 
-**Moment:** A. PR opened — <one line on why>
+**PR lifecycle stage:** Opened — <one line on why>
 **Contributor:** <login>, <association>. <one line: first PR / N merged before / other open PRs / assigned issues>
 
 | Check | Result | Evidence |
@@ -227,7 +227,7 @@ Produce exactly two sections:
 Adapt these to the contributor and the PR, except the two marked "unchanged", which are agreed project
 wording and must be used as written.
 
-**Welcome (first-time contributors, Moment A):**
+**Welcome (first-time contributors, Opened):**
 
 > @login, welcome to OpenRefine, and thank you for your pull request! Before a maintainer reviews it,
 > please check the points below. Our [code contribution guide](https://openrefine.org/docs/technical-reference/code-contributions)
@@ -240,24 +240,24 @@ wording and must be used as written.
 > [open an issue](https://github.com/OpenRefine/OpenRefine/issues/new/choose) describing the problem this
 > PR solves (or point to an existing one), and then add `Fixes #<issue number>` to the description?
 
-**AI responsibility reminder (every Moment A draft, unchanged):**
+**AI responsibility reminder (every Opened draft, unchanged):**
 
 > If you use an AI coding agent, disclose it in the pull request. Please review, understand, and test all
 > proposed changes before submitting them. You remain responsible for the code you contribute.
 
-**Next step (end of every Moment A draft, unchanged):**
+**Next step (end of every Opened draft, unchanged):**
 
 > A member of the [Core Developer Group](https://github.com/OpenRefine/OpenRefine/blob/master/GOVERNANCE.md#core-developer-group)
 > may ask GitHub Copilot to review your pull request. Please address or respond to each actionable
 > comment, confirm that the relevant tests pass, and let us know when the pull request is ready for human
 > review. A Copilot review does not replace human approval.
 
-**Closing line (Moment A and B):**
+**Closing line (Opened and Ready for review):**
 
 > OpenRefine is reviewed by a small team of volunteers, so it may take some time before someone gets
 > back to you. Thanks for your patience.
 
-**First PR merged (Moment C):**
+**First PR merged (Merged):**
 
 > @login, your first contribution to OpenRefine is merged. Thank you! It will be part of the next
 > release. If you'd like to keep contributing, these issues might interest you: #N, #N, #N. Please work
