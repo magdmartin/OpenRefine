@@ -14,10 +14,18 @@ follow this guideline.
   review and by human reviewers. Do not comment on them, even when you notice something.
 - You only state rules written in the project documentation listed under [References](#references). If
   something seems to need a rule that is not there, say so in the note to the maintainer, not in the draft.
+- You **only run the checks listed in this guideline**, and nothing else. They are chosen because they
+  can be verified quickly from GitHub data. The goal is to save the maintainer time: a check that needs
+  judgment is more likely to be wrong, and the maintainer would then have to double-check your work on
+  top of the PR.
+- You **do not interpret discussions**. Do not read, summarize or turn into to-do items the comments of
+  human reviewers on the PR, or the discussion on the linked issue. The people involved will follow up
+  themselves. The only comments you look at are the Copilot review threads (in the Ready for review
+  stage) and the author's own comments saying the PR is ready.
 
 Out of scope: issue triage, stale PRs, judging whether a PR is worth reviewing, whether changes stay within
-the issue's scope, dependency licensing (all left to the human reviewer), guessing whether code
-was written by AI.
+the issue's scope, dependency licensing, human review feedback on the PR or the issue (all left to the
+human reviewer), guessing whether code was written by AI.
 
 ## Step 1: Gather facts
 
@@ -102,7 +110,7 @@ If the maintainer named the stage, use it. Otherwise:
 
 | PR lifecycle stage | How to recognize it |
 |---|---|
-| **Opened** | The PR is open and has not yet been through this triage, or the author has not yet answered review feedback. |
+| **Opened** | The PR is open and the author has not yet said it is ready for review. |
 | **Ready for review** | The PR is open, a Copilot review exists, and the author has since pushed commits or said the PR is ready. |
 | **Merged** (first PR) | The PR is merged and it is the author's only merged PR in this repository. |
 
@@ -110,7 +118,8 @@ If unsure, pick the most likely stage and say why in the note.
 
 ## Step 3: Run the checks
 
-Mark each check ✅ (fine), ❌ (missing or wrong) or ❓ (could not tell), with the evidence.
+Run only the checks below; do not add your own. Mark each check ✅ (fine), ❌ (missing or wrong) or ❓
+(could not tell), with the evidence.
 
 ### Opened
 
@@ -139,10 +148,11 @@ Mark each check ✅ (fine), ❌ (missing or wrong) or ❓ (could not tell), with
    contain an image (`![`, `<img`, `user-attachments`). Ask for a **screenshot** for a visual change and
    a **short video or GIF** when the change involves interaction (clicks, dialogs, drag, keyboard).
    Before/after is best.
-6. **AI disclosure.** Record in the note whether the description says AI tools were used. Whatever the
-   answer, every Opened draft includes the AI responsibility reminder (see
-   [Building blocks](#building-blocks)), worded the same for everyone, so nobody is singled out. Never
-   suggest that the code looks AI-generated.
+6. **AI disclosure.** Record in the note whether the description says AI tools were used. Every Opened
+   draft includes the AI responsibility reminder (see [Building blocks](#building-blocks)): the full
+   version if the description says nothing about AI, the short version if the author already disclosed
+   AI use. Use the same wording for everyone, so nobody is singled out. Never suggest that the code looks
+   AI-generated.
 7. **User documentation.** If user-facing behavior changes, ask whether the
    [user manual](https://openrefine.org/docs) needs an update. Docs live in the
    [openrefine.org repository](https://github.com/OpenRefine/openrefine.org), so this means a companion PR
@@ -161,8 +171,9 @@ Mark each check ✅ (fine), ❌ (missing or wrong) or ❓ (could not tell), with
 
 ### Ready for review
 
-1. Every Copilot review thread is either resolved or answered by the author (a fix, or an explanation of
-   why the comment is wrong). An outdated thread with no reply is ❓: the code moved, but say so.
+1. Every Copilot review thread (author `copilot-pull-request-reviewer`) is either resolved or has a reply
+   from the PR author. Only check that; don't judge whether the fix or the reply is right. An outdated
+   thread with no reply is ❓: the code moved, but say so. Ignore threads started by human reviewers.
 2. The checks from the Opened stage that were ❌ are now fixed.
 3. CI is green (or waiting for maintainer approval; note it).
 4. The PR is not a draft.
@@ -242,8 +253,15 @@ wording and must be used as written.
 
 **AI responsibility reminder (every Opened draft, unchanged):**
 
+If the description does not mention AI use:
+
 > If you use an AI coding agent, disclose it in the pull request. Please review, understand, and test all
 > proposed changes before submitting them. You remain responsible for the code you contribute.
+
+If the author already disclosed AI use:
+
+> Thanks for disclosing your use of AI. Please review, understand, and test all proposed changes before
+> submitting them. You remain responsible for the code you contribute.
 
 **Next step (end of every Opened draft, unchanged):**
 
