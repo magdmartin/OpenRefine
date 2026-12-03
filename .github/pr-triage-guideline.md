@@ -135,8 +135,9 @@ Run only the checks below; do not add your own. Mark each check ✅ (fine), ❌ 
    - closed, or labeled `Status: Duplicate`, `invalid` or `Status: Needs More Information` → ❌, flag;
    - another open PR already links it → flag;
    - labeled `Good First Issue` or `help wanted` → mention in the note.
-3. **Description.** The PR template is filled in (`Fixes #N` with a real number, the list of changes is
-   not empty), and it explains the approach and any design decisions.
+3. **Description.** The description links the issue (`Fixes #N` with a real number), says what the PR
+   changes, and explains the approach and any design decisions. Any format is fine; the PR template is a
+   guide, not a requirement.
 4. **Tests.** Only check that tests are present, not whether they are good.
    - Backend code changed (`main/src/`, `modules/*/src/main/`, `extensions/*/src/`) → expect changes in
      `main/tests/server/`, `modules/*/src/test/`, `extensions/*/tests/`.
