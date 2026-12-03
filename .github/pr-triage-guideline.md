@@ -232,10 +232,11 @@ Produce exactly two sections:
 - Never mention stale PRs or closing the PR.
 - Don't repeat the welcome for contributors who have already had work merged; go straight to the
   checklist.
+- End every draft, at every stage, with the AI disclaimer (see [Building blocks](#building-blocks)).
 
 ### Building blocks
 
-Adapt these to the contributor and the PR, except the two marked "unchanged", which are agreed project
+Adapt these to the contributor and the PR, except the ones marked "unchanged", which are agreed project
 wording and must be used as written.
 
 **Welcome (first-time contributors, Opened):**
@@ -281,6 +282,16 @@ If the author already disclosed AI use:
 > release. If you'd like to keep contributing, these issues might interest you: #N, #N, #N. Please work
 > on one issue at a time, and feel free to ask questions on the
 > [developer forum](https://forum.openrefine.org/c/dev/8).
+
+**AI disclaimer (last line of every draft, at every stage, unchanged except for `<model name>`):**
+
+Replace `<model name>` with your own model name and version (for example "Claude Opus 5.5"). If you
+don't know it exactly, write what you know (for example "GitHub Copilot"); never guess.
+
+> ---
+> *This comment was drafted by <model name> following OpenRefine's
+> [PR triage guideline](https://github.com/OpenRefine/OpenRefine/blob/master/.github/pr-triage-guideline.md),
+> then reviewed and posted by a maintainer.*
 
 ## References
 
